@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<div class="hero"><small>●　OPEN　 /　 PERSONAL BLOG</small>
+<h1>AI杂货铺<span>.</span></h1>
+<p>收集好用的 AI 工具，拆解有趣的开源项目，记下动手实践的过程。</p>
+<img src="{{ '/images/shop.svg' | relative_url }}" alt=""></div>
+<div id="posts"><h2>最新文章</h2><input type="search" placeholder="搜索标题、摘要…" aria-label="搜索标题、摘要"></div>
+<div id="filters" hidden><button aria-pressed="true">全部</button>{% for cat in site.categories %}<button aria-pressed="false">{{ cat[0] | escape }}</button>{% endfor %}</div>
+{% for post in site.posts %}
+<a class="row" href="{{ post.url | relative_url }}" data-cat="{{ post.categories | join: '|' | escape }}">
+<small>{{ post.date | date: '%Y.%m.%d' }}　{{ post.category | escape }}</small>
+<h2>{{ post.title | escape }} ↗</h2>
+<p>{{ post.description | default: post.excerpt | strip_html | truncate: 110 | escape }}</p></a>
+{% endfor %}
+<p id="empty" hidden>没有找到文章，试试其他关键词或栏目。</p>
+<script>
+const q=document.querySelector('input'), filters=document.querySelector('#filters'), rows=[...document.querySelectorAll('.row')];
+let cat='';
+function filter(){
+ for(const a of rows) a.hidden=!!((cat&&!a.dataset.cat.split('|').includes(cat))||!a.textContent.toLowerCase().includes(q.value.trim().toLowerCase()));
+ document.querySelector('#empty').hidden=rows.some(a=>!a.hidden)
+}
+filters.hidden=false;
+for(const b of filters.children)b.onclick=()=>{
+ cat=b===filters.firstElementChild?'':b.textContent;
+ for(const x of filters.children)x.setAttribute('aria-pressed',x===b);
+ filter()
+};
+q.oninput=filter;
+</script>

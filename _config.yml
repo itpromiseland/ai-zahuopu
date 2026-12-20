@@ -1,0 +1,11 @@
+title: AI杂货铺
+baseurl: /ai-zahuopu
+timezone: Asia/Shanghai
+permalink: /posts/:year/:month/:day/:title/
+exclude: [README.md]
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
